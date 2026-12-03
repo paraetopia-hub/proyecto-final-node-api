@@ -1,0 +1,27 @@
+{
+  "name": "usuarios-ui",
+  "version": "1.0.0",
+  "description": "Hook y componentes de React para listar usuarios: carga, botón de acción y lista de tarjetas.",
+  "type": "module",
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./estilos.css": "./src/estilos.css"
+  },
+  "files": [
+    "src"
+  ],
+  "sideEffects": true,
+  "keywords": [
+    "react",
+    "usuarios",
+    "componentes",
+    "hook"
+  ],
+  "author": "paraetopia-hub",
+  "license": "MIT",
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  }
+}

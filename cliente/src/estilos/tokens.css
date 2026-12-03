@@ -1,0 +1,16 @@
+:root {
+  /* Paleta: los mismos valores que los estilos de Figma. */
+  --color-primario: #1d4ed8;
+  --color-texto: #111827;
+  --color-texto-secundario: #4b5563;
+  --color-fondo: #f7f8fa;
+  --color-tarjeta: #ffffff;
+  --color-borde: #e5e7eb;
+  --color-error: #b91c1c;
+
+  /* Tipografía y forma. */
+  --fuente-base: Inter, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --tamano-base: 16px;
+  --espacio: 8px;
+  --radio: 12px;
+}

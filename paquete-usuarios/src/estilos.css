@@ -1,0 +1,163 @@
+/* Estilos del paquete. Usan las variables del cliente si existen y, si no,
+   caen a los mismos valores del prototipo: así el paquete se ve igual en otra app. */
+
+/* ---------- Botón ---------- */
+
+.boton-cargar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px; /* área táctil mínima recomendada */
+  padding: 12px 20px;
+  border: 0;
+  border-radius: var(--radio, 8px);
+  background: var(--color-primario, #1d4ed8);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 150ms ease, opacity 150ms ease;
+}
+
+.boton-cargar:hover:not(:disabled) {
+  background: #1e40af; /* un tono más oscuro del primario */
+}
+
+.boton-cargar:focus-visible {
+  outline: 3px solid var(--color-primario, #1d4ed8);
+  outline-offset: 2px;
+}
+
+.boton-cargar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- Lista ---------- */
+
+.lista-usuarios__seccion {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lista-usuarios__titulo {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.3;
+  color: var(--color-texto, #111827);
+}
+
+.lista-usuarios {
+  list-style: none;
+  margin: 0;
+  padding: 16px;
+  display: grid;
+  gap: 8px;
+  /* El panel blanco es la lista, como en el prototipo: las filas no llevan borde propio. */
+  background: var(--color-tarjeta, #ffffff);
+  border: 1px solid var(--color-borde, #e5e7eb);
+  border-radius: var(--radio, 12px);
+}
+
+/* ---------- Tarjeta ---------- */
+
+.tarjeta-usuario {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.tarjeta-usuario__foto {
+  flex: 0 0 auto;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #e5e7eb;
+}
+
+/* Avatar de reserva: iniciales sobre el gris del esqueleto. */
+.tarjeta-usuario__iniciales {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-texto-secundario, #4b5563);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.tarjeta-usuario__datos {
+  min-width: 0; /* permite que el texto largo no desborde el flex */
+}
+
+.tarjeta-usuario__nombre {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-texto, #111827);
+}
+
+.tarjeta-usuario__fecha {
+  margin: 2px 0 0;
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--color-texto-secundario, #4b5563);
+}
+
+.tarjeta-usuario__email {
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--color-texto-secundario, #4b5563);
+}
+
+/* ---------- Estados ---------- */
+
+.lista-usuarios__vacio,
+.lista-usuarios__estado {
+  margin: 0;
+  padding: 24px;
+  border: 1px solid var(--color-borde, #e5e7eb);
+  border-radius: var(--radio, 12px);
+  background: var(--color-tarjeta, #ffffff);
+  color: var(--color-texto-secundario, #4b5563);
+  font-size: 16px;
+  text-align: center;
+}
+
+.lista-usuarios__error {
+  margin: 0;
+  padding: 24px;
+  border: 1px solid #fca5a5;
+  border-radius: var(--radio, 12px);
+  background: #fef2f2;
+  color: #b91c1c; /* 5,9:1 sobre el fondo del aviso */
+  font-size: 16px;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boton-cargar {
+    transition: none;
+  }
+}
+
+/* Oculta a la vista pero deja el elemento para lectores de pantalla. */
+.visualmente-oculta {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
